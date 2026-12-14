@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrera Urbana 2026 | Inscripción en Bs.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        body.fondo-carrera {
+            background-image:
+                linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.90)),
+                url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .header-carrera {
+            background-image:
+                linear-gradient(135deg, rgba(30, 58, 138, 0.88), rgba(15, 23, 42, 0.92)),
+                url('https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="fondo-carrera escena-carrera text-gray-800 font-sans">
+
+    <header class="header-carrera banner-carrera text-white py-14 px-6 text-center relative border-b border-blue-400/30">
+        <button type="button" onclick="abrirAdmin()" class="absolute top-4 right-4 bg-yellow-400 hover:bg-yellow-300 text-blue-950 text-xs font-bold px-3.5 py-2 rounded-lg shadow transition cursor-pointer">
+            Admin
+        </button>
+        <span class="bg-yellow-400 text-blue-950 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wide">
+            ¡Asegura tu Dorsal! · 100,00 Bs.
+        </span>
+        <h1 class="eslogan-destacado text-4xl md:text-5xl font-extrabold mt-4 tracking-tight">
+            ¡Corre, Supera tu Marca y Conquista el Asfalto!
+        </h1>
+        <p class="mt-3 text-blue-100 text-base md:text-lg max-w-2xl mx-auto">
+            Gran Carrera Urbana 5K, 10K &amp; 21K · Inscripción rápida con confirmación de Pago Móvil
+        </p>
+    </header>
+
+    <main class="max-w-5xl mx-auto my-10 px-6 space-y-10">
+
+        <!-- Zona principal: Datos bancarios + Formulario -->
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- Datos de la Carrera y Datos Bancarios -->
+            <div class="space-y-6">
+                <div class="bg-white/95 tarjeta-cristal backdrop-blur p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold mb-3 text-blue-900">Datos de la Carrera</h2>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>📅 <strong>Fecha:</strong> 15 de Noviembre, 2026 - 7:00 AM</li>
+                        <li>📍 <strong>Salida y Meta:</strong> Parque Central, Caracas</li>
+                        <li>💵 <strong>Tarifa Única de Prueba:</strong> 100,00 Bs.</li>
+                    </ul>
+                </div>
+
+                <!-- Recuadro de Pago Móvil con TUS DATOS -->
+                <div class="bg-blue-50/95 backdrop-blur border-2 border-blue-300 p-6 rounded-xl shadow-lg">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-lg font-bold text-blue-900">📲 Datos para Pago Móvil</h3>
+                        <button type="button" onclick="copiarDatos()" id="btnCopiar" class="text-xs bg-blue-900 text-white px-3 py-1 rounded hover:bg-blue-800 transition cursor-pointer">
+                            Copiar datos
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3">Realiza el Pago Móvil exacto de <strong>100,00 Bs.</strong> a la siguiente cuenta:</p>
+
+                    <div class="bg-white p-4 rounded-lg text-sm space-y-1.5 font-mono border">
+                        <p><strong>Banco:</strong> 0108 - Banco Provincial</p>
+                        <p><strong>Cédula:</strong> V-33527506</p>
+                        <p><strong>Teléfono:</strong> 0412-6194872</p>
+                        <p class="text-green-700 font-bold pt-1 border-t">Monto Exacto: 100,00 Bs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario de Registro + Validación -->
+            <div class="bg-white/95 tarjeta-cristal backdrop-blur p-6 rounded-xl shadow-lg">
+                <h2 class="text-xl font-bold mb-4 text-blue-900">Registro y Validación</h2>
+                <form id="registroForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium">Nombre y Apellido</label>
+                        <input type="text" id="nombre" required placeholder="Ej. Carlos Pérez" class="w-full mt-1 p-2 border rounded-lg">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium">Cédula del Corredor</label>
+                            <input type="text" id="cedula" required placeholder="V-12345678" class="w-full mt-1 p-2 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium">Distancia</label>
+                            <select id="distancia" class="w-full mt-1 p-2 border rounded-lg">
+                                <option value="5K">5K (100 Bs.)</option>
+                                <option value="10K">10K (100 Bs.)</option>
+                                <option value="21K">21K (100 Bs.)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr class="my-2">
+                    <p class="text-xs font-bold text-gray-500 uppercase">Datos del Comprobante Enviado</p>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium">Banco Emisor</label>
+                            <select id="bancoEmisor" required class="w-full mt-1 p-2 border rounded-lg">
+                                <option value="0108">0108 - Provincial</option>
+                                <option value="0102">0102 - Venezuela</option>
+                                <option value="0105">0105 - Mercantil</option>
+                                <option value="0134">0134 - Banesco</option>
+                                <option value="0172">0172 - Bancamiga</option>
+                                <option value="0191">0191 - BNC</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium">Teléfono Emisor</label>
+                            <input type="text" id="telefonoEmisor" required placeholder="04121234567" class="w-full mt-1 p-2 border rounded-lg">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium">Últimos 6 dígitos de Referencia</label>
+                        <input type="text" id="referencia" required maxlength="8" pattern="[0-9]{4,8}" placeholder="Ej. 482910" class="w-full mt-1 p-2 border rounded-lg font-mono text-lg tracking-widest">
+                    </div>
+
+                    <button type="submit" id="btnValidar" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition cursor-pointer">
+                        Validar Pago (100,00 Bs.)
+                    </button>
+                </form>
+
+                <!-- Caja de Resultado -->
+                <div id="resultadoBox" class="hidden mt-4 p-4 rounded-lg text-sm"></div>
+            </div>
+        </div>
+
+        <!-- Información extendida hacia abajo: Recorrido, Visión y Experiencia -->
+        <section class="bg-white/95 tarjeta-cristal backdrop-blur p-8 rounded-2xl shadow-xl space-y-8">
+            <div class="border-b pb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Conoce el Evento</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950 mt-1">
+                    Todo sobre la Carrera, el Recorrido y Nuestra Visión
+                </h2>
+                <p class="text-sm md:text-base text-gray-600 mt-2">
+                    Diseñada tanto para quienes dan su primer paso en el running como para corredores experimentados que buscan cronometrar su mejor ritmo en ciudad.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-blue-900 mb-2">🗺️ Por Dónde Pasa</h3>
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        Partimos desde las inmediaciones de <strong>Parque Central</strong> con un trazado urbano fluido, puntos de hidratación en cada tramo, señalización clara por distancia (<strong>5K</strong>, <strong>10K</strong> y <strong>21K</strong>) y apoyo logístico para mantener un recorrido seguro y bien ordenado hasta la llegada.
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-blue-900 mb-2">🎯 Nuestra Visión</h3>
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        Consolidar un encuentro deportivo cercano, accesible y bien organizado que promueva la salud física, la constancia y la vida activa en comunidad, combinando el espíritu de superación personal con una inscripción clara y ágil.
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-blue-900 mb-2">🏅 Qué Te Espera</h3>
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        Al completar tu inscripción y validar tu pago de <strong>100,00 Bs.</strong>, recibes tu número de dorsal asignado en el sistema para el control del evento, asistencia en ruta y la energía de compartir la salida con otros corredores.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-blue-900 text-white rounded-xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-bold">¿Listo para correr en 5K, 10K o 21K?</h3>
+                    <p class="text-sm text-blue-100 mt-1">
+                        Haz tu Pago Móvil a Banco Provincial (0108 · 33527506 · 04126194872) y registra tu referencia arriba para obtener tu dorsal.
+                    </p>
+                </div>
+                <a href="#registroForm" class="shrink-0 bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-bold text-sm px-4 py-2.5 rounded-lg transition">
+                    Ir al Registro
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Admin con Login -->
+    <div id="modalAdmin" class="hidden fixed inset-0 bg-black/60 items-center justify-center p-4 z-50">
+        <div class="bg-white text-gray-800 rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h2 class="text-lg font-bold text-blue-900">Panel Admin — Confirmar Pago (100,00 Bs.)</h2>
+                <button type="button" onclick="cerrarAdmin()" class="text-gray-500 hover:text-gray-800 font-bold text-lg px-2 cursor-pointer">✕</button>
+            </div>
+
+            <form id="loginAdminForm" class="space-y-3">
+                <p class="text-sm text-gray-600">Ingresa tu cuenta de administrador para confirmar pagos.</p>
+                <div>
+                    <label class="block text-sm font-medium">Usuario</label>
+                    <input type="text" id="adminUsuario" required autocomplete="username" class="w-full mt-1 p-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Clave</label>
+                    <input type="password" id="adminClave" required autocomplete="current-password" class="w-full mt-1 p-2 border rounded-lg">
+                </div>
+                <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-2.5 rounded-lg cursor-pointer">
+                    Entrar al Panel
+                </button>
+                <div id="loginError" class="text-sm font-medium text-red-600 min-h-[20px]"></div>
+            </form>
+
+            <div id="panelAdminContenido" class="hidden">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs text-gray-500">Sesión iniciada: <strong>jberra</strong></span>
+                    <button type="button" onclick="cerrarSesionAdmin()" class="text-xs text-red-600 hover:underline cursor-pointer">Cerrar sesión</button>
+                </div>
+
+                <p class="text-xs text-gray-600 mb-2">
+                    Registra aquí la referencia del pago recibido en Banco Provincial (0108 · 33527506 · 04126194872).
+                </p>
+
+                <form id="adminRefForm" class="flex gap-2 mb-3">
+                    <input type="text" id="adminRefInput" required placeholder="N° de referencia recibida" class="flex-1 p-2 border rounded-lg font-mono">
+                    <input type="number" id="adminMontoInput" step="0.01" value="100" required class="w-24 p-2 border rounded-lg">
+                    <button type="submit" class="bg-blue-900 hover:bg-blue-800 text-white font-bold px-4 py-2 rounded-lg cursor-pointer">Confirmar</button>
+                </form>
+
+                <div id="adminMensaje" class="text-sm font-medium mb-4 min-h-[20px]"></div>
+
+                <div class="flex justify-between items-center gap-2 mb-2">
+                    <h3 class="text-sm font-bold text-gray-700">Corredores Inscritos</h3>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="exportarCSV()" class="text-xs bg-green-600 hover:bg-green-700 text-white font-semibold px-2.5 py-1 rounded cursor-pointer">Descargar CSV</button>
+                        <button type="button" onclick="cargarInscritos()" class="text-xs bg-gray-200 hover:bg-gray-300 px-2.5 py-1 rounded cursor-pointer">Actualizar</button>
+                    </div>
+                </div>
+                <div id="adminInscritos" class="space-y-2 text-xs text-gray-700 bg-gray-50 p-3 rounded-lg border max-h-48 overflow-y-auto">
+                    Cargando...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000';
+        const ADMIN_USER = 'jberra';
+        const ADMIN_PASS = 'Panconqueso543#';
+        let adminAutenticado = false;
+        let inscritosActuales = [];
+
+        function copiarDatos() {
+            const texto = "Banco: 0108 Provincial\nCedula: 33527506\nTelefono: 04126194872\nMonto: 100,00 Bs";
+            navigator.clipboard.writeText(texto);
+            const btn = document.getElementById('btnCopiar');
+            btn.innerText = "¡Copiado!";
+            setTimeout(() => btn.innerText = "Copiar datos", 2000);
+        }
+
+        function mostrarVistaAdmin() {
+            const loginForm = document.getElementById('loginAdminForm');
+            const contenido = document.getElementById('panelAdminContenido');
+            if (adminAutenticado) {
+                loginForm.classList.add('hidden');
+                contenido.classList.remove('hidden');
+                cargarInscritos();
+            } else {
+                loginForm.classList.remove('hidden');
+                contenido.classList.add('hidden');
+            }
+        }
+
+        function abrirAdmin() {
+            const modal = document.getElementById('modalAdmin');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('loginError').innerText = '';
+            document.getElementById('adminMensaje').innerText = '';
+            mostrarVistaAdmin();
+        }
+
+        function cerrarAdmin() {
+            const modal = document.getElementById('modalAdmin');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function cerrarSesionAdmin() {
+            adminAutenticado = false;
+            inscritosActuales = [];
+            document.getElementById('loginAdminForm').reset();
+            mostrarVistaAdmin();
+        }
+
+        document.getElementById('loginAdminForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const usuario = document.getElementById('adminUsuario').value.trim();
+            const clave = document.getElementById('adminClave').value;
+            const errBox = document.getElementById('loginError');
+
+            if (usuario === ADMIN_USER && clave === ADMIN_PASS) {
+                adminAutenticado = true;
+                errBox.innerText = '';
+                mostrarVistaAdmin();
+            } else {
+                errBox.innerText = 'Usuario o clave incorrectos.';
+            }
+        });
+
+        async function cargarInscritos() {
+            if (!adminAutenticado) return;
+            const box = document.getElementById('adminInscritos');
+            box.innerText = 'Cargando...';
+            try {
+                const res = await fetch(`${API_URL}/inscritos`);
+                const lista = await res.json();
+                if (!Array.isArray(lista) || lista.length === 0) {
+                    inscritosActuales = [];
+                    box.innerHTML = '<p class="text-gray-500">Aún no hay corredores inscritos.</p>';
+                    return;
+                }
+                inscritosActuales = lista;
+                box.innerHTML = lista.map(c => `
+                    <div class="flex justify-between items-center bg-white p-2 rounded border">
+                        <span><strong>#${c.dorsal}</strong> · ${c.nombre} (${c.cedula}) — <strong>${c.distancia}</strong></span>
+                        <span class="text-gray-500 font-mono">Ref: ${c.referencia}</span>
+                    </div>
+                `).join('');
+            } catch {
+                inscritosActuales = [];
+                box.innerHTML = '<p class="text-red-600">No conecta con server.js. Asegúrate de tener "node server.js" encendido en cmd.</p>';
+            }
+        }
+
+        function limpiarCeldaCSV(valor) {
+            const texto = String(valor ?? '').replace(/"/g, '""');
+            return `"${texto}"`;
+        }
+
+        function exportarCSV() {
+            const msg = document.getElementById('adminMensaje');
+            if (!adminAutenticado) return;
+            if (!inscritosActuales.length) {
+                msg.className = "text-sm font-medium mb-4 text-red-600";
+                msg.innerText = "❌ No hay inscritos para exportar todavía.";
+                return;
+            }
+
+            const encabezados = ['Dorsal', 'Nombre', 'Cedula', 'Distancia', 'Banco Emisor', 'Telefono Emisor', 'Referencia', 'Monto'];
+            const filas = inscritosActuales.map(c => [
+                limpiarCeldaCSV(c.dorsal),
+                limpiarCeldaCSV(c.nombre),
+                limpiarCeldaCSV(c.cedula),
+                limpiarCeldaCSV(c.distancia),
+                limpiarCeldaCSV(c.bancoEmisor ?? ''),
+                limpiarCeldaCSV(c.telefonoEmisor ?? ''),
+                limpiarCeldaCSV(c.referencia),
+                limpiarCeldaCSV(c.montoPagado ?? '100.00 Bs.')
+            ].join(';'));
+
+            const contenidoCSV = '\uFEFF' + [encabezados.join(';'), ...filas].join('\n');
+            const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const enlace = document.createElement('a');
+            enlace.href = url;
+            enlace.download = 'inscritos_carrera.csv';
+            document.body.appendChild(enlace);
+            enlace.click();
+            document.body.removeChild(enlace);
+            URL.revokeObjectURL(url);
+
+            msg.className = "text-sm font-medium mb-4 text-green-700";
+            msg.innerText = "✅ Archivo inscritos_carrera.csv descargado.";
+        }
+
+        document.getElementById('adminRefForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!adminAutenticado) return;
+            const referencia = document.getElementById('adminRefInput').value.trim();
+            const monto = Number(document.getElementById('adminMontoInput').value);
+            const msg = document.getElementById('adminMensaje');
+
+            msg.className = "text-sm font-medium mb-4 text-gray-600";
+            msg.innerText = "Guardando referencia...";
+
+            try {
+                const res = await fetch(`${API_URL}/admin/agregar-referencia`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ referencia, monto })
+                });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    msg.className = "text-sm font-medium mb-4 text-green-700";
+                    msg.innerText = `✅ Referencia #${data.referencia} (${Number(data.monto).toFixed(2)} Bs.) confirmada.`;
+                    document.getElementById('adminRefInput').value = '';
+                    cargarInscritos();
+                } else {
+                    msg.className = "text-sm font-medium mb-4 text-red-600";
+                    msg.innerText = `❌ ${data.error || 'No se pudo guardar la referencia.'}`;
+                }
+            } catch {
+                msg.className = "text-sm font-medium mb-4 text-red-600";
+                msg.innerText = "❌ Error: Asegúrate de que server.js esté encendido con 'node server.js'.";
+            }
+        });
+
+        document.getElementById('registroForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnValidar');
+            const box = document.getElementById('resultadoBox');
+
+            btn.disabled = true;
+            btn.innerText = "Verificando en Provincial...";
+            box.classList.add('hidden');
+
+            const payload = {
+                nombre: document.getElementById('nombre').value,
+                cedula: document.getElementById('cedula').value,
+                distancia: document.getElementById('distancia').value,
+                bancoEmisor: document.getElementById('bancoEmisor').value,
+                telefonoEmisor: document.getElementById('telefonoEmisor').value,
+                referencia: document.getElementById('referencia').value.trim(),
+                montoBs: 100.00
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/validar-pago-movil`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                box.classList.remove('hidden');
+                if (data.aprobado) {
+                    box.className = "mt-4 p-4 rounded-lg text-sm bg-green-100 text-green-800 border border-green-300";
+                    box.innerHTML = `✅ <strong>¡Inscripción Aprobada!</strong><br>Dorsal asignado: <strong>#${data.dorsal}</strong><br>Monto validado: ${data.monto} Bs. en Banco Provincial.`;
+                    document.getElementById('registroForm').reset();
+                } else {
+                    box.className = "mt-4 p-4 rounded-lg text-sm bg-red-100 text-red-800 border border-red-300";
+                    box.innerHTML = `❌ <strong>Pago Rechazado:</strong> ${data.mensaje}`;
+                }
+            } catch (err) {
+                alert("Error: Asegúrate de que el servidor Node.js (server.js) esté encendido.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Validar Pago (100,00 Bs.)";
+            }
+        });
+    </script>
+</body>
+</html>
